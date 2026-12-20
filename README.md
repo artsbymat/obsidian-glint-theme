@@ -1,4 +1,8 @@
-This is a sample theme for Obsidian ([https://obsidian.md](https://obsidian.md/)).
+# Glint for Obsidian
+
+Glint brings Everforest Medium to Obsidian in light and dark mode.
+
+![Glint in light and dark mode](screenshots/light-dark-theme.jpg)
 
 ## First time creating a theme?
 

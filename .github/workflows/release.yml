@@ -24,4 +24,4 @@ jobs:
           gh release create "$tag" \
             --title="$tag" \
             --generate-notes \
-            manifest.json theme.css
+            manifest.json theme.css screenshots/light-dark-theme.jpg
