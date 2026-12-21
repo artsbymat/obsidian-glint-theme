@@ -1,5 +1,6 @@
-/* Everforest Medium, matching the default Glint palette. */
-.theme-light {
+/* Everforest Medium. Match Obsidian's mobile theme classes to override its base colors. */
+.theme-light,
+body.is-mobile.theme-light {
 	--color-base-00: #fdf6e3;
 	--color-base-05: #f8f3df;
 	--color-base-10: #f4f0d9;
@@ -18,6 +19,7 @@
 	--text-on-accent: var(--color-base-00);
 	--text-selection: #3a94c524;
 	--text-highlight-bg: #dfa00066;
+	--glint-grey-rgb: 107, 121, 110;
 	--color-red-rgb: 248, 85, 82;
 	--color-orange-rgb: 245, 125, 38;
 	--color-yellow-rgb: 223, 160, 0;
@@ -28,7 +30,8 @@
 	--color-pink-rgb: var(--color-purple-rgb);
 }
 
-.theme-dark {
+.theme-dark,
+body.is-mobile.theme-dark {
 	--color-base-00: #2d353b;
 	--color-base-05: #30393e;
 	--color-base-10: #343f44;
@@ -47,6 +50,7 @@
 	--text-on-accent: var(--color-base-20);
 	--text-selection: #7fbbb329;
 	--text-highlight-bg: #dbbc7f66;
+	--glint-grey-rgb: 157, 169, 160;
 	--color-red-rgb: 230, 126, 128;
 	--color-orange-rgb: 230, 152, 117;
 	--color-yellow-rgb: 219, 188, 127;
@@ -59,6 +63,8 @@
 
 .theme-light,
 .theme-dark {
+	--background-primary: var(--color-base-00);
+	--background-secondary: var(--color-base-20);
 	--color-red: rgb(var(--color-red-rgb));
 	--color-orange: rgb(var(--color-orange-rgb));
 	--color-yellow: rgb(var(--color-yellow-rgb));
@@ -76,4 +82,44 @@
 	--h4-font: var(--glint-heading-font);
 	--h5-font: var(--glint-heading-font);
 	--h6-font: var(--glint-heading-font);
+}
+
+/* Mobile web views and the colors read by the native interface. */
+body:is(.theme-light, .theme-dark):is(.is-mobile, .has-native-chrome, .is-native-sheet, .is-sidebar-web-view) {
+	--background-modifier-border: var(--color-base-30);
+	--background-modifier-active-hover: var(--text-selection);
+	--background-modifier-cover: rgb(35 42 46 / 55%);
+	--text-normal: var(--color-base-100);
+	--text-muted: var(--color-base-70);
+	--text-error: var(--color-red);
+	--interactive-normal: var(--color-base-10);
+	--interactive-hover: var(--color-base-25);
+	--interactive-accent: var(--color-accent);
+	--icon-color-active: var(--interactive-accent);
+	--modal-background: var(--background-primary);
+	--menu-background: var(--color-base-10);
+	--mobile-sidebar-background: var(--background-secondary);
+	--highlight-background: var(--color-yellow);
+	--callout-default: var(--color-blue-rgb);
+	--callout-summary: var(--color-cyan-rgb);
+	--callout-info: var(--color-blue-rgb);
+	--callout-tip: var(--color-cyan-rgb);
+	--callout-success: var(--color-green-rgb);
+	--callout-question: var(--color-yellow-rgb);
+	--callout-warning: var(--color-orange-rgb);
+	--callout-fail: var(--color-red-rgb);
+	--callout-error: var(--color-red-rgb);
+	--callout-example: var(--color-purple-rgb);
+	--callout-quote: var(--glint-grey-rgb);
+}
+
+body:is(.theme-light, .theme-dark):is(.is-mobile, .is-native-sheet, .is-sidebar-web-view),
+body:is(.theme-light, .theme-dark).is-mobile .app-container,
+body:is(.theme-light, .theme-dark).is-mobile .workspace-leaf-content[data-type="markdown"] > .view-content {
+	background-color: var(--background-primary);
+}
+
+.is-mobile:not(.has-native-chrome) .mobile-navbar,
+.is-mobile:not(.has-native-chrome) .mobile-toolbar {
+	background-color: var(--interactive-normal);
 }
