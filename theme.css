@@ -113,6 +113,11 @@ body:is(.theme-light, .theme-dark):is(.is-mobile, .has-native-chrome, .is-native
 	--callout-quote: var(--glint-grey-rgb);
 }
 
+/* Increase text contrast on light mobile surfaces. */
+body.theme-light:is(.is-mobile, .has-native-chrome, .is-native-sheet, .is-sidebar-web-view) {
+	--text-normal: #434f56;
+}
+
 body:is(.theme-light, .theme-dark):is(.is-mobile, .is-native-sheet, .is-sidebar-web-view),
 body:is(.theme-light, .theme-dark).is-mobile .app-container,
 body:is(.theme-light, .theme-dark).is-mobile .workspace-leaf-content[data-type="markdown"] > .view-content {
