@@ -118,8 +118,9 @@ body.theme-light:is(.is-mobile, .has-native-chrome, .is-native-sheet, .is-sideba
 	--text-normal: #434f56;
 }
 
-body:is(.theme-light, .theme-dark):is(.is-mobile, .is-native-sheet, .is-sidebar-web-view),
-body:is(.theme-light, .theme-dark).is-mobile .app-container,
+/* The sidebar web view covers the whole screen, so Obsidian keeps it transparent around the drawer. */
+body:is(.theme-light, .theme-dark):is(.is-mobile, .is-native-sheet):not(.is-sidebar-web-view),
+body:is(.theme-light, .theme-dark).is-mobile:not(.is-sidebar-web-view) .app-container,
 body:is(.theme-light, .theme-dark).is-mobile .workspace-leaf-content[data-type="markdown"] > .view-content {
 	background-color: var(--background-primary);
 }
